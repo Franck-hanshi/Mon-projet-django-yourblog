@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<header class="masthead">
+    <div class="overlay"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8 mt-3 left">
+                <div class="site-heading">
+                    <h3 class="site-heading my-4 mt-3 text-black"> {% block title %} {{ object.title }} {% endblock title %}</h3><!-- Recupere le titre de l'article -->
+
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 card mb-4  mt-3 left  top">
+            <div class="card-body">
+                {% if object.image %} <!-- une condition pour vérifier si l'article a une image -->
+                <img src="{{ object.image.url }}" alt="{{ object.title }}" class="img-fluid">
+                {% endif %} <!-- Fin de la condition pour l'image -->
+                <p class=" text-muted">{{ object.author }} | {{ object.Created_on }}</p> <!-- Affichage de l'auteur et de la date de creation -->
+                <!-- Affichage du contenu de l'article -->
+                <p class="card-text ">{{ object.content | safe }}</p> <!-- Le filtre safe permet d'afficher le contenu HTML sans l'échapper -->
+            </div>
+        </div>
+        {% block sidebar %} {% include 'sidebar.html' %} {% endblock sidebar %} <!-- Inclusion de la barre latérale -->
+
+    </div>
+</div>
+
+
+{% endblock content %}
